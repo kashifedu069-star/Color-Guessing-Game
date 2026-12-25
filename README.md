@@ -1,186 +1,34 @@
-#include<iostream>
-#include<ctime>
-#include<cstdlib>
-#include<conio.h>
-#include<stdexcept>
-#include<limits>
+# 🎨 Color Guessing Game (C++)
 
-using namespace std;
+A console game where you guess the color picked by the computer before time runs out.
 
-void greet()
-{
-    cout<<"------------------------------------------\n";
-    cout<<"    Welcome to Color Guessing Master\n";
-    cout<<"------------------------------------------\n";
-}
+## Features
 
-int startGame(string playerName)
-{
-    string colors[15]={"red","blue","green","yellow","orange","purple","pink","brown","black","white","gray","cyan","magenta","lime","maroon"};
-    
-    int choice;
-    bool validChoice=false;
+- Three difficulty levels: Easy (5 colors), Medium (10), Hard (15)
+- 25-second live timer for each guess
+- 5 wrong or invalid attempts allowed per game
+- A new random color for every guess
+- Score and high score for the current session
+- Input validation with exception handling
 
-    while(!validChoice)
-    {
-        cout<<"\nSelect Difficulty Level:\n";
-        cout<<"1. Easy (5 colors)\n";
-        cout<<"2. Medium (10 colors)\n";
-        cout<<"3. Hard (15 colors)\n";
-        cout<<"Enter choice: ";
-        
-        try
-        {
-            if(!(cin>>choice))
-            {
-                throw runtime_error("Invalid input type! Please enter a number.");
-            }
-            if(choice<1||choice>3)
-            {
-                throw invalid_argument("Choice must be 1, 2, or 3.");
-            }
-            validChoice=true;
-        }
-        catch(const exception& e)
-        {
-            cout<<"Exception Caught: "<<e.what()<<endl;
-            cin.clear(); 
-            cin.ignore(numeric_limits<streamsize>::max(),'\n'); 
-        }
-    }
+## How to run
 
-    int colorCount;
-    if(choice==1){colorCount=5;}
-    else if(choice==2){colorCount=10;}
-    else{colorCount=15;}
-    
-    cout<<"\nAvailable Colors:\n";
-    for(int i=0;i<colorCount;i++)cout<<colors[i]<<"  ";
-    cout<<"\n\n";
+This game is for **Windows**, because it uses `<conio.h>`. You need a compiler such as MinGW g++.
 
-    srand(time(0));
-    int score=0,wrong=0;
+```bash
+git clone https://github.com/kashifedu069-star/Color-Guessing-Game.git
+cd Color-Guessing-Game
+g++ ColorGuessingGame.cpp -o game
+game.exe
+```
 
-    cout<<"You have 25 seconds for each guess.\n";
-    cout<<"5 wrong attempts allowed.\n\n";
+## How to play
 
-    while(true)
-    {
-        if(wrong==5)break;
+1. Enter your name and choose **Start Game**.
+2. Select a difficulty level.
+3. Type a color from the list in lowercase and press **Enter**.
+4. Each correct guess adds 1 point. The game ends after 5 misses or when time runs out.
 
-        string correctColor=colors[rand()%colorCount];
-        cout<<"Guess the color: ";
+## Concepts used
 
-        string guess="";
-        time_t startTime=time(0);
-
-        while(true)
-        {
-            if(difftime(time(0),startTime)>=25)
-            {
-                cout<<"\nTime exceeded! Game Over.\n";
-                return score;
-            }
-
-            if(kbhit())
-            {
-                char ch=getch();
-                if(ch==13) 
-                {
-                    cout<<endl;
-                    break;
-                }
-                guess+=ch;
-                cout<<ch;
-            }
-        }
-
-        bool valid=false;
-        for(int i=0;i<colorCount;i++)
-        {
-            if(guess==colors[i])valid=true;
-        }
-
-        if(!valid)
-        {
-            wrong++;
-            cout<<"Invalid color! Attempts left: "<<5-wrong<<endl;
-            continue;
-        }
-
-        if(guess==correctColor)
-        {
-            score++;
-            cout<<"Correct! Score: "<<score<<endl;
-        }
-        else
-        {
-            wrong++;
-            cout<<"Wrong! Attempts left: "<<5-wrong<<endl;
-        }
-    }
-
-    return score;
-}
-
-int main()
-{
-    greet();
-
-    string playerName;
-    cout<<"Enter player name: ";
-    cin>>playerName;
-
-    int highScore=0;
-    int menuChoice;
-
-    do
-    {
-        cout<<"\n===== MAIN MENU =====\n";
-        cout<<"1. Start Game\n";
-        cout<<"2. High Score\n";
-        cout<<"3. Quit\n";
-        cout<<"Enter choice: ";
-        
-        try
-        {
-            if(!(cin>>menuChoice))
-            {
-                throw runtime_error("Invalid input type! Please enter a number.");
-            }
-            
-            if(menuChoice==1)
-            {
-                int score=startGame(playerName);
-                cout<<"\nGame Over!\nScore: "<<score<<endl;
-
-                if(score>highScore)
-                {
-                    highScore=score;
-                    cout<<" New High Score!\n";
-                }
-            }
-            else if(menuChoice==2)
-            {
-                cout<<"\n High Score: "<<highScore<<endl;
-            }
-            else if(menuChoice==3)
-            {
-                cout<<"\nThanks for playing, "<<playerName<<"!\n";
-            }
-            else
-            {
-                throw invalid_argument("Invalid choice! Select a valid menu option.");
-            }
-        }
-        catch(const exception& e)
-        {
-            cout<<"Exception Caught: "<<e.what()<<endl;
-            cin.clear(); 
-            cin.ignore(numeric_limits<streamsize>::max(),'\n'); 
-        }
-
-    } while(menuChoice!=3);
-
-    return 0;
-}
+Functions, arrays, loops, random numbers, time handling, keyboard input and exception handling.
